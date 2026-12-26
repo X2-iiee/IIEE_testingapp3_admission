@@ -1198,9 +1198,20 @@ for entry in st.session_state["chat_history"]:
                     )
 
 
+# ============================================================
+# CHAT INPUT - ENABLE QUESTION BOX
+# ============================================================
+
+if not chunks:
+    st.warning(
+        "Your knowledge base is empty. Upload your admission "
+        "PDF documents and click Analyze / Update documents "
+        "before asking questions."
+    )
+
 question = st.chat_input(
-    "Example: What are the eligibility requirements for admission?",
-    disabled=not bool(chunks)
+    "Ask anything about IIEE-PCSIR admissions..."
+
 )
 
 
